@@ -126,6 +126,10 @@ ifeq ($(ARCVELLE_FLAVOR),vanilla)
   PRODUCT_PACKAGES += ArcvelleSetupWizard
 endif
 
+ifneq ($(filter vanilla gapps,$(ARCVELLE_FLAVOR)),)
+  PRODUCT_PACKAGES += AppDataBackup
+endif
+
 ifeq ($(AOSPA_SIGNED_KEYS),true)
   ifneq ($(filter official stable,$(AOSPA_BUILD_VARIANT)),)
     ifneq ($(ARCVELLE_FLAVOR),microg)

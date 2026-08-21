@@ -271,12 +271,52 @@ TARGET_KERNEL_VERSION="$(get_build_var TARGET_KERNEL_VERSION)"
 checkExit
 echo -e ""
 
-# Perform installclean, if requested so
-if [ "$FLAG_INSTALLCLEAN_BUILD" = 'y' ]; then
-	echo -e "${CLR_BLD_BLU}Cleaning compiled image files left from old builds${CLR_RST}"
-	echo -e ""
-	m installclean "$CMD"
+# Product selection alone cannot remove files installed by a previous module build.
+needs_flavor_clean() {
+    local previous prop dir
+    for prop in "$OUT/system/build.prop" "$OUT/system/system/build.prop"; do
+        [[ -f "$prop" ]] || continue
+        previous=$(sed -n 's/^ro\.aospa\.build\.flavor=//p' "$prop")
+        [[ -n "$previous" && "$previous" != "$AOSPA_BUILD_FLAVOR" ]] && return 0
+    done
+    for dir in "$OUT/system_ext" "$OUT/system/system_ext"; do
+        # Catch artifacts left by the previous backup implementation on incremental builds.
+        if [[ -d "$dir/priv-app/Seedvault" || -d "$dir/priv-app/ArcvelleSeedvault" ||
+              -d "$dir/app/LocalContactsBackup" ||
+              -f "$dir/etc/sysconfig/allowlist_com.stevesoltys.seedvault.xml" ||
+              -f "$dir/etc/permissions/permissions_com.stevesoltys.seedvault.xml" ||
+              -f "$dir/etc/default-permissions/default-permissions_com.stevesoltys.seedvault.xml" ||
+              -f "$dir/etc/default-permissions/default-permissions_org.calyxos.backup.contacts.xml" ||
+              -f "$OUT/product/overlay/ArcvelleSeedvaultOverlay.apk" ||
+              -f "$OUT/system/product/overlay/ArcvelleSeedvaultOverlay.apk" ]]; then
+            return 0
+        fi
+        if [[ "$AOSPA_BUILD_FLAVOR" != vanilla ]] &&
+            [[ -d "$dir/priv-app/ArcvelleSetupWizard" || -f "$dir/etc/permissions/ArcvelleSetupWizard.xml" ]]; then
+            return 0
+        fi
+        if [[ "$AOSPA_BUILD_FLAVOR" == microg ]] &&
+            [[ -d "$dir/priv-app/AppDataBackup" || -f "$dir/etc/permissions/privapp-permissions-appbackup.xml" ]]; then
+            return 0
+        fi
+        if [[ "$AOSPA_BUILD_FLAVOR" != gapps ]] &&
+            [[ -f "$dir/priv-app/SetupWizard/SetupWizard.apk" || -f "$dir/priv-app/SetupWizardPixelPrebuilt_versioned/SetupWizardPixelPrebuilt_versioned.apk" ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+if [[ "$FLAG_INSTALLCLEAN_BUILD" == y ]] || { [[ -z "$MODULES" ]] && needs_flavor_clean; }; then
+    echo "Refreshing installed files for $AOSPA_BUILD_FLAVOR"
+    m installclean || exit 1
 fi
+
+check_wizard_packages() {
+    python3 "$DIR_ROOT/vendor/aospa/build/tools/check_setup_wizard.py" \
+        "$OUT/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip" \
+        "$AOSPA_BUILD_FLAVOR" || exit 1
+}
 
 # Build away!
 echo -e "${CLR_BLD_BLU}Starting compilation${CLR_RST}"
@@ -320,6 +360,7 @@ elif [ "${KEY_MAPPINGS}" ]; then
     m otatools target-files-package check_ota_package_signature delta_generator "$CMD"
 
     checkExit
+    check_wizard_packages
 
     echo -e "${CLR_BLD_BLU}Signing target files apks${CLR_RST}"
     signed_target_files="ArcvelleOS-$AOSPA_VERSION-signed-target_files.zip"
@@ -366,6 +407,7 @@ elif [ "$FLAG_IMG_ZIP" = 'y' ]; then
     m otatools target-files-package "$CMD"
 
     checkExit
+    check_wizard_packages
 
     echo -e "${CLR_BLD_BLU}Generating install package${CLR_RST}"
     ota_from_target_files \
@@ -385,6 +427,7 @@ else
     m otapackage "$CMD"
 
     checkExit
+    check_wizard_packages
 
     cp -f $OUT/aospa_$DEVICE-ota.zip $OUT/ArcvelleOS-$AOSPA_VERSION.zip
     echo "Package Complete: $OUT/ArcvelleOS-$AOSPA_VERSION.zip"
