@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector
-    android:height="36.0dip"
-    android:width="36.0dip"
-    android:viewportWidth="36.0"
-    android:viewportHeight="36.0"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<!--
+    Lawnicons contributors, licensed under the Apache License, Version 2.0.
+    https://www.apache.org/licenses/LICENSE-2.0
+    https://github.com/LawnchairLauncher/lawnicons/blob/63d79ea577ac5405e44fbdd642592cb60454ea15/svgs/sony_sound_connect.svg
+    Converted from SVG to a monochrome Android VectorDrawable for Launcher3.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/theme_icon_size"
+    android:height="@dimen/theme_icon_size"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
     <path
-        android:fillColor="#ff000000"
-        android:pathData="M18.0004,3.7637 A14.99794,14.99794,0,0,0,8.23344,30.1463 L11.8178,28.0256 A0.87686,0.87686,0,0,0,12.1257,26.8247 L8.057,19.947 A0.87608,0.87608,0,0,0,6.85728,19.6377 L6.85609,19.6384 L5.25716,20.5842 A13.02471,13.02471,0,0,1,5.12958,18.7622 A12.87084,12.87084,0,0,1,30.8712,18.7622 A13.02471,13.02471,0,0,1,30.7436,20.5842 L29.1447,19.6384 A0.87608,0.87608,0,0,0,27.9445,19.9458 L27.9438,19.947 L23.8751,26.8247 A0.87685,0.87685,0,0,0,24.183,28.0256 L27.7674,30.1463 A14.99963,14.99963,0,0,0,18.0004,3.7637 Z" />
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M31,126a44,44 0 1,0 88,0a44,44 0 1,0 -88,0Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="m65 22 100 51-100 49zm0 100-31.25 15.312" />
 </vector>
