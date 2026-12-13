@@ -79,9 +79,6 @@
         drawable="@drawable/themed_icon_binance"
         package="com.cloud.tr" />
     <icon
-        drawable="@drawable/themed_icon_revolut"
-        package="com.revolut.revolut" />
-    <icon
         drawable="@drawable/themed_icon_bir"
         package="az.kapitalbank.mbanking" />
     <icon
@@ -126,9 +123,6 @@
     <icon
         drawable="@drawable/themed_icon_camera"
         package="com.google.android.GoogleCameraPixelX" />
-    <icon
-        drawable="@drawable/themed_icon_camera"
-        package="com.google.android.apps.cameralite" />
     <icon
         drawable="@drawable/themed_icon_camera"
         package="com.footej.camera2" />
@@ -181,9 +175,6 @@
         drawable="@drawable/themed_icon_chrome_dev"
         package="com.chrome.dev" />
     <icon
-        drawable="@drawable/themed_icon_clash_of_clans"
-        package="com.supercell.clashofclans" />
-    <icon
         drawable="@drawable/themed_icon_companion"
         package="io.homeassistant.companion.android" />
     <icon
@@ -208,9 +199,6 @@
         drawable="@drawable/themed_icon_dialer"
         package="com.google.android.dialer" />
     <icon
-        drawable="@drawable/themed_icon_dialer"
-        package="com.android.dialer" />
-    <icon
         drawable="@drawable/themed_icon_digital_wellbeing"
         package="com.google.android.apps.wellbeing" />
     <icon
@@ -232,7 +220,7 @@
         drawable="@drawable/themed_icon_duckduckgo"
         package="com.duckduckgo.mobile.android" />
     <icon
-        drawable="@drawable/themed_icon_duo"
+        drawable="@drawable/themed_icon_meet"
         package="com.google.android.apps.tachyon" />
     <icon
         drawable="@drawable/themed_icon_duomobile"
@@ -368,7 +356,8 @@
         package="eu.ctwoon.lewdfi" />
     <icon
         drawable="@drawable/themed_icon_linkedin"
-        package="com.linkedin.android" />b <icon
+        package="com.linkedin.android" />
+    <icon
         drawable="@drawable/themed_icon_lsposed"
         package="org.lsposed.manager" />
     <icon
@@ -615,9 +604,6 @@
         drawable="@drawable/themed_icon_soundcloud"
         package="com.soundcloud.android" />
     <icon
-        drawable="@drawable/themed_icon_speedtest"
-        package="org.zwanoo.android.speedtest" />
-    <icon
         drawable="@drawable/themed_icon_spotify"
         package="com.spotify.music" />
     <icon
@@ -725,9 +711,6 @@
     <icon
         drawable="@drawable/themed_icon_viber"
         package="com.viber.voip" />
-    <icon
-        drawable="@drawable/themed_icon_tor_browser"
-        package="org.torproject.torbrowser" />
     <icon
         drawable="@drawable/themed_icon_spark_email"
         package="com.readdle.spark" />
@@ -852,9 +835,6 @@
         drawable="@drawable/themed_icon_cartogram"
         package="com.round_tower.app.android.wallpaper.cartogram" />
     <icon
-        drawable="@drawable/themed_icon_clash_royale"
-        package="com.supercell.clashroyale" />
-    <icon
         drawable="@drawable/themed_icon_classicpowermenu"
         package="com.kieronquinn.app.classicpowermenu" />
     <icon
@@ -878,9 +858,6 @@
     <icon
         drawable="@drawable/themed_icon_fx"
         package="nextapp.fx" />
-    <icon
-        drawable="@drawable/themed_icon_GoogleClassroom"
-        package="com.google.android.apps.classroom" />
     <icon
         drawable="@drawable/themed_icon_hangouts"
         package="com.google.android.talk" />
@@ -921,9 +898,6 @@
         drawable="@drawable/themed_icon_nova"
         package="com.teslacoilsw.launcher" />
     <icon
-        drawable="@drawable/themed_icon_picsart"
-        package="com.picsart.studio" />
-    <icon
         drawable="@drawable/themed_icon_pixiv"
         package="jp.pxv.android" />
     <icon
@@ -942,7 +916,7 @@
         drawable="@drawable/themed_icon_sdmaid"
         package="eu.thedarken.sdm" />
     <icon
-        drawable="@drawable/themed_icon_sdmaid"
+        drawable="@drawable/themed_icon_sdmaidpro"
         package="eu.thedarken.sdm.unlocker" />
     <icon
         drawable="@drawable/themed_icon_shazam"
@@ -1023,9 +997,6 @@
         drawable="@drawable/themed_icon_chess"
         package="com.chess" />
     <icon
-        drawable="@drawable/themed_icon_adaway"
-        package="org.adaway" />
-    <icon
         drawable="@drawable/themed_icon_mixplorer"
         package="com.mixplorer.silver" />
     <icon
@@ -1035,13 +1006,10 @@
         drawable="@drawable/themed_icon_boost"
         package="com.rubenmayayo.reddit" />
     <icon
-        drawable="@drawable/themed_icon_aimp"
-        package="com.aimp.player" />
-    <icon
         drawable="@drawable/themed_icon_hotstar"
         package="in.startv.hotstar.dplus" />
     <icon
-        drawable="@drawable/themed_icon_hotstar"
+        drawable="@drawable/themed_icon_jiohotstar"
         package="in.startv.hotstar" />
     <icon
         drawable="@drawable/themed_icon_myjio"
@@ -1136,9 +1104,6 @@
     <icon
         drawable="@drawable/themed_icon_wildberries"
         package="com.wildberries.ru" />
-    <icon
-        drawable="@drawable/themed_icon_wps_office"
-        package="cn.wps.moffice_eng" />
     <icon
         drawable="@drawable/themed_icon_yandex_disk"
         package="ru.yandex.disk" />
@@ -1256,9 +1221,6 @@
     <icon
         drawable="@drawable/themed_icon_ucbrowser"
         package="com.UCMobile.intl" />
-    <icon
-        drawable="@drawable/themed_icon_litres_audio"
-        package="ru.litres.android.audio" />
     <icon
         drawable="@drawable/themed_icon_camera"
         package="com.android.MGC_8_4_300" />
@@ -1442,9 +1404,6 @@
     <icon
         drawable="@drawable/themed_icon_paypal_business"
         package="com.paypal.merchant.client" />
-    <icon
-        drawable="@drawable/themed_icon_paytm"
-        package="net.197.paytm" />
     <icon
         drawable="@drawable/themed_icon_phonepe"
         package="com.phonepe.app" />
@@ -1701,9 +1660,6 @@
         drawable="@drawable/themed_icon_truecaller"
         package="com.truecaller" />
     <icon
-        drawable="@drawable/themed_icon_tinkoff"
-        package="com.idamob.tinkoff.android" />
-    <icon
         drawable="@drawable/themed_icon_fitbit"
         package="com.fitbit.FitbitMobile" />
     <icon
@@ -1781,15 +1737,6 @@
     <icon
         drawable="@drawable/themed_icon_tinkoff_investing"
         package="ru.tinkoff.investing" />
-    <icon
-        drawable="@drawable/themed_icon_tinkoff"
-        package="ru.tinkoff.mb.kids" />
-    <icon
-        drawable="@drawable/themed_icon_tinkoff"
-        package="ru.tinkoff.mvno" />
-    <icon
-        drawable="@drawable/themed_icon_tinkoff"
-        package="ru.tinkoff.sme" />
     <icon
         drawable="@drawable/themed_icon_tinkoff_accounting"
         package="ru.tinkoff.accounting" />
@@ -1881,7 +1828,7 @@
         drawable="@drawable/themed_icon_ru_post"
         package="com.octopod.russianpost.client.android" />
     <icon
-        drawable="@drawable/themed_icon_gpay"
+        drawable="@drawable/themed_icon_google_wallet"
         package="com.google.android.apps.walletnfcrel" />
     <icon
         drawable="@drawable/themed_icon_google_opinion"
@@ -1898,9 +1845,6 @@
     <icon
         drawable="@drawable/themed_icon_3dmark"
         package="com.futuremark.dmandroid.application" />
-    <icon
-        drawable="@drawable/themed_icon_notebook"
-        package="com.zoho.notebook" />
     <icon
         drawable="@drawable/themed_icon_must"
         package="me.mustapp.android" />
@@ -1925,9 +1869,6 @@
     <icon
         drawable="@drawable/themed_icon_paytm"
         package="net.one97.paytm" />
-    <icon
-        drawable="@drawable/themed_icon_minecraft"
-        package="com.mojang.minecraftpe" />
     <icon
         drawable="@drawable/themed_icon_microsoft_azure"
         package="com.microsoft.azure" />
@@ -1965,8 +1906,8 @@
         drawable="@drawable/themed_icon_calculator"
         package="com.android.calculator2" />
     <icon
-        drawable="@drawable/themed_icon_clock"
-        package="com.android.deskclock " />
+        drawable="@drawable/themed_icon_clock_static"
+        package="com.android.deskclock" />
     <icon
         drawable="@drawable/themed_icon_messages"
         package="com.android.messaging" />
@@ -2133,17 +2074,8 @@
         drawable="@drawable/themed_icon_com_deepl_mobiletranslator"
         package="com.deepl.mobiletranslator" />
     <icon
-        drawable="@drawable/themed_icon_ic_com_douyu_rush"
-        package="com.douyu.rush" />
-    <icon
-        drawable="@drawable/themed_icon_ic_com_douyu_rush"
-        package="air.tv.douyu.android" />
-    <icon
         drawable="@drawable/themed_icon_com_fooview_android_fooview"
         package="com.fooview.android.fooview" />
-    <icon
-        drawable="@drawable/themed_icon_ic_com_duowan_kiwi"
-        package="com.duowan.kiwi" />
     <icon
         drawable="@drawable/themed_icon_com_kugou_android"
         package="com.kugou.android" />
@@ -2381,4 +2313,157 @@
     <icon
         drawable="@drawable/themed_icon_tinkoff"
         package="ru.tinkoff.sme" />
+    <icon
+        drawable="@drawable/themed_icon_perplexity"
+        package="ai.perplexity.app.android" />
+    <icon
+        drawable="@drawable/themed_icon_protonmail"
+        package="ch.protonmail.android" />
+    <icon
+        drawable="@drawable/themed_icon_dolby"
+        package="co.aospa.dolby" />
+    <icon
+        drawable="@drawable/themed_icon_dolby"
+        package="co.aospa.dolby.oplus" />
+    <icon
+        drawable="@drawable/themed_icon_dolby"
+        package="co.aospa.dolby.xiaomi" />
+    <icon
+        drawable="@drawable/themed_icon_dolby"
+        package="co.aospa.settings.dolby" />
+    <icon
+        drawable="@drawable/themed_icon_browser"
+        package="com.android.browser" />
+    <icon
+        drawable="@drawable/themed_icon_clock_static"
+        package="com.android.deskclock.go" />
+    <icon
+        drawable="@drawable/themed_icon_gallery"
+        package="com.android.gallery3d" />
+    <icon
+        drawable="@drawable/themed_icon_recorder"
+        package="com.android.soundrecorder" />
+    <icon
+        drawable="@drawable/themed_icon_claude"
+        package="com.anthropic.claude" />
+    <icon
+        drawable="@drawable/themed_icon_authy"
+        package="com.authy.authy" />
+    <icon
+        drawable="@drawable/themed_icon_baiduyun"
+        package="com.baidu.netdisk" />
+    <icon
+        drawable="@drawable/themed_icon_tieba"
+        package="com.baidu.tieba" />
+    <icon
+        drawable="@drawable/themed_icon_brave_beta"
+        package="com.brave.browser_beta" />
+    <icon
+        drawable="@drawable/themed_icon_brave_nightly"
+        package="com.brave.browser_nightly" />
+    <icon
+        drawable="@drawable/themed_icon_deepseek"
+        package="com.deepseek.chat" />
+    <icon
+        drawable="@drawable/themed_icon_google_gemini"
+        package="com.google.android.apps.bard" />
+    <icon
+        drawable="@drawable/themed_icon_now_playing"
+        package="com.google.android.apps.pixel.nowplaying" />
+    <icon
+        drawable="@drawable/themed_icon_documents"
+        package="com.google.android.documentsui" />
+    <icon
+        drawable="@drawable/themed_icon_threads"
+        package="com.instagram.barcelona" />
+    <icon
+        drawable="@drawable/themed_icon_kucoin"
+        package="com.kubi.kucoin" />
+    <icon
+        drawable="@drawable/themed_icon_microsoft_copilot"
+        package="com.microsoft.copilot" />
+    <icon
+        drawable="@drawable/themed_icon_microsoft_office"
+        package="com.microsoft.office.officehub" />
+    <icon
+        drawable="@drawable/themed_icon_gallery"
+        package="com.miui.gallery" />
+    <icon
+        drawable="@drawable/themed_icon_chatgpt"
+        package="com.openai.chatgpt" />
+    <icon
+        drawable="@drawable/themed_icon_documents"
+        package="com.sec.android.app.myfiles" />
+    <icon
+        drawable="@drawable/themed_icon_gallery"
+        package="com.sec.android.gallery3d" />
+    <icon
+        drawable="@drawable/themed_icon_sony_headphonesconnect"
+        package="com.sony.songpal.mdr" />
+    <icon
+        drawable="@drawable/themed_icon_trust_wallet"
+        package="com.wallet.crypto.trustapp" />
+    <icon
+        drawable="@drawable/themed_icon_hbo_max"
+        package="com.wbd.hbomax" />
+    <icon
+        drawable="@drawable/themed_icon_hbo_max"
+        package="com.wbd.stream" />
+    <icon
+        drawable="@drawable/themed_icon_wordweb"
+        package="com.wordwebsoftware.android.wordweb" />
+    <icon
+        drawable="@drawable/themed_icon_nagram"
+        package="fork.risin42.nagramx" />
+    <icon
+        drawable="@drawable/themed_icon_musicolet"
+        package="in.krosbits.musicolet" />
+    <icon
+        drawable="@drawable/themed_icon_octogram"
+        package="it.octogram.android" />
+    <icon
+        drawable="@drawable/themed_icon_nagram"
+        package="nu.gpu.nagram" />
+    <icon
+        drawable="@drawable/themed_icon_fdroid_basic"
+        package="org.fdroid.basic" />
+    <icon
+        drawable="@drawable/themed_icon_mastodon"
+        package="org.joinmastodon.android" />
+    <icon
+        drawable="@drawable/themed_icon_khan_academy"
+        package="org.khanacademy.android" />
+    <icon
+        drawable="@drawable/themed_icon_camera"
+        package="org.lineageos.aperture" />
+    <icon
+        drawable="@drawable/themed_icon_lineage_music"
+        package="org.lineageos.eleven" />
+    <icon
+        drawable="@drawable/themed_icon_gallery"
+        package="org.lineageos.glimpse" />
+    <icon
+        drawable="@drawable/themed_icon_jelly"
+        package="org.lineageos.jelly" />
+    <icon
+        drawable="@drawable/themed_icon_recorder"
+        package="org.lineageos.recorder" />
+    <icon
+        drawable="@drawable/themed_icon_firefox_nightly"
+        package="org.mozilla.fenix" />
+    <icon
+        drawable="@drawable/themed_icon_firefox_beta"
+        package="org.mozilla.firefox_beta" />
+    <icon
+        drawable="@drawable/themed_icon_auxio"
+        package="org.oxycblt.auxio" />
+    <icon
+        drawable="@drawable/themed_icon_bluesky"
+        package="xyz.blueskyweb.app" />
+    <icon
+        drawable="@drawable/themed_icon_nagram"
+        package="xyz.nextalone.nagram" />
+    <icon
+        drawable="@drawable/themed_icon_nagram"
+        package="xyz.nextalone.nnngram" />
 </icons>

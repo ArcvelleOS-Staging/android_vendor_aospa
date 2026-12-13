@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lawnicons contributors, licensed under the Apache License, Version 2.0.
+    https://www.apache.org/licenses/LICENSE-2.0
+    https://github.com/LawnchairLauncher/lawnicons/blob/63d79ea577ac5405e44fbdd642592cb60454ea15/svgs/deepseek.svg
+    Converted from SVG to a monochrome Android VectorDrawable for Launcher3.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/theme_icon_size"
+    android:height="@dimen/theme_icon_size"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M62 58q2.541.001 4.881.11a6.55 6.55 0 0 0 4.178-1.276C86.948 45.146 99 47 99 47c-8.815 4.407-11.394 12.652-5.716 17.954.24.224.513.418.792.59C109.75 75.31 114.678 92.12 142 101" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M105.265 102.735c2.095 2.096 3.227 4.36 2.529 5.059-.699.698-2.963-.434-5.059-2.529-2.095-2.096-3.227-4.36-2.529-5.059.699-.698 2.963.434 5.059 2.529" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24 93c59-17 71 77 119 57 0 0-15-7-21.5-18.5" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M83 159c10.146 0 20.114-3.918 29-10.452M145 76c2.125 20.715-5.907 42.84-19 59.033" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M170 42c0 55-69 30-43-11 7 11 17 5 19 19 5-10 14-3 24-8M22 98a61 61 0 0 0 61 61M62 58a40 40 0 0 0-40 40" />
+</vector>
