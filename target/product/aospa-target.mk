@@ -181,6 +181,9 @@ endif
 ifeq ($(TARGET_INCLUDE_MICROG), true)
 $(warning Building With microG)
 $(call inherit-product, vendor/partner_gms/products/gms.mk)
+else ifneq ($(wildcard packages/services/OmniJaws/Android.bp),)
+# Optional weather provider for vanilla builds.
+PRODUCT_PACKAGES += OmniJaws
 endif
 endif
 
