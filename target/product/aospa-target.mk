@@ -184,6 +184,11 @@ $(call inherit-product, vendor/partner_gms/products/gms.mk)
 endif
 endif
 
+# Optional weather provider for Smartspace and the lock screen.
+ifneq ($(wildcard packages/services/OmniJaws/Android.bp),)
+PRODUCT_PACKAGES += OmniJaws
+endif
+
 PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.enable_rkpd=true \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com
