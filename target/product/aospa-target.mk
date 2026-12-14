@@ -159,12 +159,10 @@ ifneq ($(TARGET_DISABLES_GMS), true)
 $(warning Building With GMS)
 
 # Now Playing
-ifeq ($(TARGET_PRODUCT), aospa_marble)
 PRODUCT_PACKAGE_OVERLAYS += vendor/aospa/nowplaying/overlay
 PRODUCT_COPY_FILES += \
     vendor/aospa/nowplaying/feature.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/aospa-nowplaying.xml \
     vendor/aospa/nowplaying/permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-nowplaying.xml
-endif
 
 $(call inherit-product, vendor/google/gms/config.mk)
 $(call inherit-product, vendor/google/pixel/config.mk)
