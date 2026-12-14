@@ -159,7 +159,7 @@ ifneq ($(TARGET_DISABLES_GMS), true)
 $(warning Building With GMS)
 
 # Now Playing
-ifeq ($(TARGET_PRODUCT), aospa_marble)
+ifeq ($(TARGET_SUPPORTS_NOW_PLAYING), true)
 PRODUCT_PACKAGE_OVERLAYS += vendor/aospa/nowplaying/overlay
 PRODUCT_COPY_FILES += \
     vendor/aospa/nowplaying/feature.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/aospa-nowplaying.xml \
