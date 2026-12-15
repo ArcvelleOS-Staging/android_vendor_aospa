@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The on-device picker looks up each drawable and its _small thumbnail by name. -->
+    <string-array name="partner_wallpapers" translatable="false">
+        <item>doom_eclipse</item>
+    </string-array>
+</resources>
