@@ -16,6 +16,7 @@
 # behind our releases. This is bundled alongside $(AOSPA_MINOR_VERSION)
 # and only changes per major Android releases.
 AOSPA_MAJOR_VERSION := vertex
+AOSPA_MINOR_VERSION := 1.3
 
 # Release signing keys.
 # In-tree keys are used automatically; external keys must be supplied with
@@ -50,11 +51,7 @@ ifneq ($(RELEASE_KEYS_DIR),)
   endif
 endif
 
-# The version code is the upgradable portion during the cycle of
-# every major Android release. Each version code upgrade indicates
-# our own major release during each lifecycle.
-# It is based in three parts
-# X for SPL changes, Y for week, and Z for hotfix.
+# Allow build.sh -n to override the release number.
 ifdef AOSPA_BUILDVERSION
     AOSPA_MINOR_VERSION := $(AOSPA_BUILDVERSION)
 endif
@@ -95,14 +92,16 @@ endif
 # Build Date
 BUILD_DATE := $(shell date -u +%Y%m%d)
 
-# AOSPA Version
+# Keep the default release number out of OTA package names.
 AOSPA_VERSION := $(AOSPA_MAJOR_VERSION)-$(AOSPA_BUILD_VARIANT)-
-AOSPA_DISPLAY_VERSION := $(shell echo $(AOSPA_MAJOR_VERSION) | awk '{ print toupper(substr($$0,1,1)) substr($$0,2) }') $(shell echo $(AOSPA_BUILD_VARIANT) | awk '{ print toupper(substr($$0,1,1)) substr($$0,2) }')
-
-ifdef AOSPA_MINOR_VERSION
+ifdef AOSPA_BUILDVERSION
     AOSPA_VERSION += $(AOSPA_MINOR_VERSION)-
-    AOSPA_DISPLAY_VERSION += $(AOSPA_MINOR_VERSION)
 endif
+
+# About phone
+AOSPA_DISPLAY_VERSION := $(shell echo $(AOSPA_MAJOR_VERSION) | awk '{ print toupper(substr($$0,1,1)) substr($$0,2) }') \
+    $(AOSPA_MINOR_VERSION) \
+    $(shell echo $(AOSPA_BUILD_VARIANT) | awk '{ print toupper(substr($$0,1,1)) substr($$0,2) }')
 
 # Add BUILD_DATE for zip naming
 AOSPA_VERSION += $(AOSPA_BUILD)-$(BUILD_DATE)
