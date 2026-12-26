@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">गीत चिन्न Shazam मा अडियो फिङ्गरप्रिन्ट पठाइन्छ। एल्बमको आवरणका लागि गीतको शीर्षक र कलाकारको नाम Apple मा पठाइन सक्छ।</string>
+</resources>

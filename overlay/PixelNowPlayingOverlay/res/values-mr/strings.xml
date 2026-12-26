@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">गाणे ओळखण्यासाठी Shazam ला ऑडिओ फिंगरप्रिंट पाठवला जातो. अल्बमच्या मुखपृष्ठासाठी गाण्याचे आणि कलाकाराचे नाव Apple ला पाठवले जाऊ शकते.</string>
+</resources>

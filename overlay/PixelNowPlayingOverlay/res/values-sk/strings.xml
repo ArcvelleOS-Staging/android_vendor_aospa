@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Now Playing odosiela zvukový odtlačok do služby Shazam. Na získanie obalu albumu môže spoločnosti Apple odoslať názov skladby a meno interpreta.</string>
+</resources>

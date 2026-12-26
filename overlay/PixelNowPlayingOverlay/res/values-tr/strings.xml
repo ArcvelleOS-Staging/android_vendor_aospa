@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Şarkıyı tanımak için Shazam’a ses parmak izi gönderilir. Albüm kapağını bulmak için şarkı ve sanatçı adı Apple’a gönderilebilir.</string>
+</resources>

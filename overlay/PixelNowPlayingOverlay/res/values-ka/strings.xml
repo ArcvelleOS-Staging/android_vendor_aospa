@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">სიმღერის ამოსაცნობად Shazam-ს ეგზავნება აუდიოანაბეჭდი. ალბომის ყდის მისაღებად Apple-ს შესაძლოა გაეგზავნოს სიმღერის სათაური და შემსრულებელი.</string>
+</resources>

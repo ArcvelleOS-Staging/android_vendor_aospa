@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">O Now Playing envia uma impressão digital de áudio ao Shazam. O título e o artista podem ser enviados à Apple para obter a capa do álbum.</string>
+</resources>

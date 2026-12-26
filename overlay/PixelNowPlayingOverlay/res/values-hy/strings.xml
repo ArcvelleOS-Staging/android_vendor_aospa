@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Երգը ճանաչելու համար ձայնային դրոշմն ուղարկվում է Shazam։ Ալբոմի շապիկը գտնելու համար երգի վերնագիրն ու կատարողի անունը կարող են ուղարկվել Apple։</string>
+</resources>

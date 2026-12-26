@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Now Playing gửi dấu vân tay âm thanh đến Shazam. Tên bài hát và nghệ sĩ có thể được gửi đến Apple để tìm ảnh bìa.</string>
+</resources>

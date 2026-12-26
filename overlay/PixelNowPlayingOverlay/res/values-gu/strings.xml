@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">ગીત ઓળખવા માટે Shazamને ઑડિયો ફિંગરપ્રિન્ટ મોકલવામાં આવે છે. આલ્બમના કવર માટે ગીતનું શીર્ષક અને કલાકારનું નામ Appleને મોકલવામાં આવી શકે છે.</string>
+</resources>

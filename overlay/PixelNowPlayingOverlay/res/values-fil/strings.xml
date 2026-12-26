@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Nagpapadala ang Now Playing ng audio fingerprint sa Shazam. Maaaring matanggap ng Apple ang pamagat at artist para sa larawan ng album.</string>
+</resources>

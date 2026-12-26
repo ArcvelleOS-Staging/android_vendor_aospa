@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Se envía una huella de audio a Shazam para identificar la canción. El título y el artista pueden enviarse a Apple para obtener la portada.</string>
+</resources>

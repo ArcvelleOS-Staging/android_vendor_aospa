@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">పాటను గుర్తించడానికి ఆడియో ఫింగర్‌ప్రింట్‌ను Shazamకు పంపుతాము. ఆల్బమ్ కవర్ కోసం పాట పేరు, కళాకారుడి పేరు Appleకు పంపవచ్చు.</string>
+</resources>

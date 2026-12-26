@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">ລະບົບຈະສົ່ງລາຍພິມສຽງໄປຫາ Shazam ເພື່ອລະບຸເພງ. ອາດມີການສົ່ງຊື່ເພງ ແລະ ຊື່ສິລະປິນໄປຫາ Apple ເພື່ອຊອກຫາຮູບປົກອາລະບໍາ.</string>
+</resources>

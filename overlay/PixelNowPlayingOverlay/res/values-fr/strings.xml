@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Une empreinte audio est envoyée à Shazam pour identifier le morceau. Son titre et le nom de l’artiste peuvent être envoyés à Apple pour obtenir la pochette.</string>
+</resources>

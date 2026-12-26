@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">গান শনাক্ত করতে Shazam-এ অডিও ফিঙ্গারপ্রিন্ট পাঠানো হয়। অ্যালবামের প্রচ্ছদের জন্য গানের শিরোনাম ও শিল্পীর নাম Apple-এ পাঠানো হতে পারে।</string>
+</resources>

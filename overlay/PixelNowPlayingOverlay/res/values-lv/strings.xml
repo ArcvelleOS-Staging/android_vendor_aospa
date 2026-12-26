@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Lai atpazītu dziesmu, lietotnei Shazam tiek nosūtīts audio nospiedums. Albuma vāka iegūšanai dziesmas nosaukums un izpildītājs var tikt nosūtīts uzņēmumam Apple.</string>
+</resources>

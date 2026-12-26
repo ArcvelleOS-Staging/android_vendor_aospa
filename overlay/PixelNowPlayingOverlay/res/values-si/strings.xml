@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">ගීතය හඳුනාගැනීමට ශ්‍රව්‍ය ඇඟිලි සලකුණක් Shazam වෙත යවයි. ඇල්බම කවරය ලබාගැනීමට ගීතයේ සහ කලාකරුවාගේ නම් Apple වෙත යැවිය හැක.</string>
+</resources>

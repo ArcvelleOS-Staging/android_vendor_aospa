@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Now Playing invia un’impronta audio a Shazam. Per recuperare la copertina, il titolo e l’artista possono essere inviati ad Apple.</string>
+</resources>

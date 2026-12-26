@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Now Playing dërgon një gjurmë zanore te Shazam. Për kopertinën e albumit, titulli i këngës dhe emri i artistit mund t’i dërgohen Apple.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">പാട്ട് തിരിച്ചറിയാൻ ഓഡിയോ ഫിംഗർപ്രിന്റ് Shazam-ലേക്ക് അയയ്ക്കുന്നു. ആൽബം കവർ ലഭിക്കാൻ പാട്ടിന്റെയും കലാകാരന്റെയും പേരുകൾ Apple-ലേക്ക് അയച്ചേക്കാം.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Now Playing sender et lydfingeravtrykk til Shazam. Apple kan få tilsendt låttittel og artist for å finne albumomslaget.</string>
+</resources>

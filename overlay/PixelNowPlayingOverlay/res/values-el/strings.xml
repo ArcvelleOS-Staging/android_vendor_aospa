@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Για την αναγνώριση του τραγουδιού αποστέλλεται ένα ηχητικό αποτύπωμα στο Shazam. Για το εξώφυλλο μπορεί να σταλούν στην Apple ο τίτλος και ο καλλιτέχνης.</string>
+</resources>

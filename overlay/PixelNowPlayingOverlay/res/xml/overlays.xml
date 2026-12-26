@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<overlay>
+    <item target="string/privacy_shield_summary" value="@string/now_playing_privacy" />
+    <item target="string/cloud_search_consent_summary" value="@string/now_playing_privacy" />
+    <item target="string/partial_onboarding_bottom_sheet_privacy_notice" value="@string/now_playing_privacy" />
+</overlay>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">Ради препознавања песме, Shazam добија звучни отисак. Назив песме и име извођача могу се послати компанији Apple ради проналажења омота албума.</string>
+</resources>

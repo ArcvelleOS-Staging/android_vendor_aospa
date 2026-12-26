@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">За разпознаване на песента до Shazam се изпраща аудиоотпечатък. За обложката до Apple може да се изпратят заглавието и изпълнителят.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="now_playing_privacy">노래를 식별하기 위해 오디오 지문을 Shazam에 전송합니다. 앨범 표지를 찾기 위해 노래 제목과 아티스트 이름을 Apple에 전송할 수 있습니다.</string>
+</resources>

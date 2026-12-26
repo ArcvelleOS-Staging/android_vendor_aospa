@@ -159,8 +159,20 @@ ifneq ($(TARGET_DISABLES_GMS), true)
 $(warning Building With GMS)
 $(call inherit-product, vendor/google/gms/config.mk)
 $(call inherit-product, vendor/google/pixel/config.mk)
+
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
+endif
+
+# Now Playing
+ifneq ($(TARGET_DISABLES_PIXEL_NOW_PLAYING), true)
+ifneq ($(wildcard packages/apps/PixelNowPlaying/Android.bp),)
+PRODUCT_PACKAGES += \
+    PixelNowPlaying \
+    PixelNowPlayingOverlay
+PRODUCT_COPY_FILES += \
+    vendor/aospa/config/permissions/co.arcvelle.feature.PIXEL_NOW_PLAYING.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/co.arcvelle.feature.PIXEL_NOW_PLAYING.xml
+endif
 endif
 else
 $(warning Building Without GMS)
