@@ -17,6 +17,7 @@ CLR_BLD_CYA=$CLR_RST$CLR_BLD$(tput setaf 6) #  cyan, bold
 
 # Set defaults
 BUILD_TYPE="userdebug"
+ARCVELLE_PIN_MATCH=false
 AOSPA_BUILD_FLAVOR="gapps"
 TARGET_DISABLES_GMS=false
 
@@ -131,7 +132,9 @@ function checkReleaseKeys {
         fi
 
         fingerprint="$(openssl x509 -in "$keys_dir/releasekey.x509.pem" -noout -fingerprint -sha256 2>/dev/null | sed 's/^.*=//' | tr '[:lower:]' '[:upper:]')"
-        if [ "$fingerprint" != "$ARCVELLE_RELEASE_CERT_SHA256" ]; then
+        if [ -n "$fingerprint" ] && [ "$fingerprint" = "$ARCVELLE_RELEASE_CERT_SHA256" ]; then
+                ARCVELLE_PIN_MATCH=true
+        else
                 echo -e "${CLR_BLD_CYA}warning: keys in $keys_dir do not match the Arcvelle release key, building as unofficial${CLR_RST}"
         fi
         return 0
@@ -320,9 +323,18 @@ elif [ "${KEY_MAPPINGS}" ]; then
 
     echo -e "${CLR_BLD_BLU}Signing target files apks${CLR_RST}"
     signed_target_files="ArcvelleOS-$AOSPA_VERSION-signed-target_files.zip"
-    sign_target_files_apks -o -d "$SIGNING_KEYS_DIR" \
-        "$OUT/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip" \
-        "$signed_target_files"
+    target_files="$OUT/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip"
+    sign_args=()
+    if [ "$ARCVELLE_PIN_MATCH" = true ] && [ -z "$ANDROID_CERTS_DIR" ] && [ -z "$ARCVELLE_RESIGN_APEX" ]; then
+        verified="$(python3 "$DIR_ROOT/vendor/aospa/build/tools/verified_apex.py" \
+            "$target_files" "$SIGNING_KEYS_DIR")" || exit 1
+        while IFS= read -r apex; do
+            [ -n "$apex" ] && sign_args+=(--extra_apks "$apex=")
+        done <<< "$verified"
+        echo "Reusing $(( ${#sign_args[@]} / 2 )) verified APEX modules"
+    fi
+    sign_target_files_apks -o -d "$SIGNING_KEYS_DIR" "${sign_args[@]}" \
+        "$target_files" "$signed_target_files"
 
     checkExit
 
