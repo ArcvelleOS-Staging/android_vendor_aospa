@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "AOSPASettingsProviderOverlay",
+    name: "ArcvelleSettingsProviderOverlay",
     product_specific: true,
 }

@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "AOSPASystemUIOverlay",
+    name: "ArcvelleSystemUIOverlay",
     product_specific: true,
 }

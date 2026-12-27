@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "AOSPABlackThemeOverlay",
+    name: "ArcvelleBlackThemeOverlay",
     product_specific: true,
-    theme: "AOSPABlackThemeOverlay",
+    theme: "ArcvelleBlackThemeOverlay",
 }

@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "AOSPAFrameworksOverlay",
+    name: "ArcvelleFrameworksOverlay",
     product_specific: true,
 }

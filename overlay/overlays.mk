@@ -5,14 +5,14 @@
 
 # Overlays
 PRODUCT_PACKAGES += \
-    AOSPABlackThemeOverlay \
-    AOSPAFrameworksOverlay \
-    AOSPAImmersiveNavigationOverlay \
-    AOSPANetworkStackOverlay \
-    AOSPANetworkStackMainlineOverlay \
-    AOSPASettingsOverlay \
-    AOSPASettingsProviderOverlay \
-    AOSPASystemUIOverlay \
+    ArcvelleBlackThemeOverlay \
+    ArcvelleFrameworksOverlay \
+    ArcvelleImmersiveNavigationOverlay \
+    ArcvelleNetworkStackOverlay \
+    ArcvelleNetworkStackMainlineOverlay \
+    ArcvelleSettingsOverlay \
+    ArcvelleSettingsProviderOverlay \
+    ArcvelleSystemUIOverlay \
     FontComfortaaOverlay \
     FontExotwoOverlay \
     FontFiraSansOverlay \

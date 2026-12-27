@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "AOSPAImmersiveNavigationOverlay",
+    name: "ArcvelleImmersiveNavigationOverlay",
     resource_dirs: ["res"],
     product_specific: true,
 }
