@@ -23,3 +23,5 @@ ro.aospa.version.minor                 u:object_r:custom_version_prop:s0
 persist.sys.spoof.                     u:object_r:custom_version_prop:s0
 persist.sys.pihooks.                   u:object_r:custom_version_prop:s0
 persist.sys.pixelprops.                u:object_r:custom_version_prop:s0
+
+ro.aospa.build.flavor                  u:object_r:custom_version_prop:s0 exact string

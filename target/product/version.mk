@@ -27,6 +27,8 @@ ARCVELLE_KEYS_DIR ?= vendor/arcvelle-priv/keys
 ARCVELLE_RELEASE_CERT_SHA256 := $(shell cat $(dir $(lastword $(MAKEFILE_LIST)))arcvelle-release-key.sha256 2>/dev/null)
 
 RELEASE_KEYS_DIR :=
+AOSPA_SIGNED_KEYS :=
+AOSPA_EXTERNAL_KEYS :=
 ifneq ($(ANDROID_CERTS_DIR),)
   ifneq ($(wildcard $(ANDROID_CERTS_DIR)/releasekey.x509.pem),)
     RELEASE_KEYS_DIR := $(ANDROID_CERTS_DIR)
@@ -38,7 +40,8 @@ endif
 
 ifneq ($(RELEASE_KEYS_DIR),)
   RELEASE_KEYS_CERT_SHA256 := $(shell openssl x509 -in $(RELEASE_KEYS_DIR)/releasekey.x509.pem -noout -fingerprint -sha256 2>/dev/null | sed 's/^.*=//' | tr '[:lower:]' '[:upper:]')
-  ifeq ($(RELEASE_KEYS_CERT_SHA256),$(ARCVELLE_RELEASE_CERT_SHA256))
+  ifneq ($(and $(wildcard $(RELEASE_KEYS_DIR)/releasekey.pk8), \
+               $(filter $(ARCVELLE_RELEASE_CERT_SHA256),$(RELEASE_KEYS_CERT_SHA256))),)
     ifneq ($(AOSPA_EXTERNAL_KEYS),true)
       $(call inherit-product-if-exists, $(ARCVELLE_KEYS_DIR)/keys.mk)
     endif
@@ -108,3 +111,25 @@ AOSPA_VERSION += $(AOSPA_BUILD)-$(BUILD_DATE)
 
 # Remove unwanted characters for zip naming
 AOSPA_VERSION := $(shell echo -n $(AOSPA_VERSION) | tr -d '[:space:]')
+
+# The installed channel follows the product, even if GApps are flashed separately.
+ifeq ($(TARGET_INCLUDE_MICROG),true)
+  ARCVELLE_FLAVOR := microg
+else ifeq ($(TARGET_DISABLES_GMS),true)
+  ARCVELLE_FLAVOR := vanilla
+else
+  ARCVELLE_FLAVOR := gapps
+endif
+PRODUCT_SYSTEM_PROPERTIES += ro.aospa.build.flavor=$(ARCVELLE_FLAVOR)
+
+ifeq ($(ARCVELLE_FLAVOR),vanilla)
+  PRODUCT_PACKAGES += ArcvelleSetupWizard
+endif
+
+ifeq ($(AOSPA_SIGNED_KEYS),true)
+  ifneq ($(filter official stable,$(AOSPA_BUILD_VARIANT)),)
+    ifneq ($(ARCVELLE_FLAVOR),microg)
+      PRODUCT_PACKAGES += Updater
+    endif
+  endif
+endif
