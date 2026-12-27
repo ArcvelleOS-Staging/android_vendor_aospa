@@ -13,3 +13,9 @@ license {
         "NOTICE",
     ],
 }
+
+// Recovery add-on installers look for this directory before writing their script.
+mkdir {
+    name: "arcvelle_addon_dir",
+    dir: "addon.d",
+}

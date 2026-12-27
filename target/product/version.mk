@@ -123,7 +123,7 @@ endif
 PRODUCT_SYSTEM_PROPERTIES += ro.aospa.build.flavor=$(ARCVELLE_FLAVOR)
 
 ifeq ($(ARCVELLE_FLAVOR),vanilla)
-  PRODUCT_PACKAGES += ArcvelleSetupWizard
+  PRODUCT_PACKAGES += ArcvelleSetupWizard arcvelle_addon_dir
 endif
 
 ifneq ($(filter vanilla gapps,$(ARCVELLE_FLAVOR)),)

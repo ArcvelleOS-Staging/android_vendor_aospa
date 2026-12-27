@@ -7,3 +7,6 @@ r_dir_file(update_engine, storage_file)
 
 # Allow mount and unmount of system partition
 allow update_engine labeledfs:filesystem { mount unmount };
+
+# Check the installed release and flavor before carrying over vanilla add-ons.
+get_prop(update_engine, custom_version_prop)
