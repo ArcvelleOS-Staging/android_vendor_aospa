@@ -54,7 +54,7 @@ function showHelpAndExit {
 }
 
 # Setup getopt.
-long_opts="help,clean,installclean,repo-sync,variant:,build-type:,jobs:,module:,sign-keys:,pwfile:,backup-unsigned,delta:,imgzip,version:,disable-gms"
+long_opts="help,clean,installclean,repo-sync,variant:,build-type:,jobs:,module:,sign-keys:,pwfile:,backup-unsigned,delta:,imgzip,version:,vanilla,disable-gms"
 getopt_cmd=$(getopt -o hcirv:t:j:m:s:p:bd:zn:l --long "$long_opts" \
             -n $(basename $0) -- "$@") || \
             { echo -e "${CLR_BLD_RED}\nError: Getopt failed. Extra args\n${CLR_RST}"; showHelpAndExit; exit 1;}
@@ -77,7 +77,7 @@ while true; do
         -d|--delta|d|delta) DELTA_TARGET_FILES="$2"; shift;;
         -z|--imgzip|img|imgzip) FLAG_IMG_ZIP=y;;
         -n|--version|n|version) AOSPA_USER_VERSION="$2"; shift;;
-        -l|--vanilla|l|vanilla)
+        -l|--vanilla|--disable-gms|l|vanilla)
     TARGET_DISABLES_GMS=true
     AOSPA_BUILD_FLAVOR="vanilla"
     ;;
@@ -262,9 +262,12 @@ else
     export TARGET_DISABLES_GMS=false
 fi
 
-echo -e "${CLR_CYA}Build flavor: ${AOSPA_BUILD_FLAVOR}${CLR_RST}"
-echo -e ""
-lunch "aospa_$DEVICE-$BUILD_TYPE"
+lunch "aospa_$DEVICE-$BUILD_TYPE" || exit 1
+AOSPA_BUILD_FLAVOR="$(get_build_var ARCVELLE_FLAVOR)"
+case "$AOSPA_BUILD_FLAVOR" in
+    gapps|vanilla|microg) echo "Build flavor: $AOSPA_BUILD_FLAVOR" ;;
+    *) echo "Unable to determine the build flavor"; exit 1 ;;
+esac
 AOSPA_VERSION="$(get_build_var AOSPA_VERSION)-$AOSPA_BUILD_FLAVOR"
 TARGET_KERNEL_OUT="$DIR_ROOT/$(get_build_var KERNEL_PREBUILT_DIR)"
 TARGET_KERNEL_VERSION="$(get_build_var TARGET_KERNEL_VERSION)"
@@ -383,6 +386,17 @@ elif [ "${KEY_MAPPINGS}" ]; then
     createVerifiedOta "$signed_target_files" "ArcvelleOS-$AOSPA_VERSION.zip" ${INCREMENTAL}
 
     checkExit
+
+    if [ "$ARCVELLE_PIN_MATCH" = true ] && [ "$AOSPA_BUILD_FLAVOR" != microg ]; then
+        case "$AOSPA_VERSION" in
+            *-official-*|*-stable-*)
+                python3 "$DIR_ROOT/vendor/aospa/build/tools/arcvelle_ota.py" \
+                    "$signed_target_files" "ArcvelleOS-$AOSPA_VERSION.zip" "$OUT/arcvelle-ota" \
+                    --checkout "$DIR_ROOT/OTA"
+                checkExit
+                ;;
+        esac
+    fi
 
     if [ "$DELTA_TARGET_FILES" ]; then
         # die if base target doesn't exist
