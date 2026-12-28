@@ -76541,4 +76541,14 @@
        apn="ep05.tis.com"
        type="default,ia,supl"
   />
+
+  <apn carrier="Robi MMS"
+       mcc="470"
+       mnc="02"
+       apn="wap"
+       type="mms"
+       mmsc="http://192.168.23.4/was"
+       mmsproxy="192.168.023.007"
+       mmsport="9028"
+  />
 </apns>
