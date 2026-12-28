@@ -193,10 +193,9 @@ endif
 ifeq ($(TARGET_INCLUDE_MICROG), true)
 $(warning Building With microG)
 $(call inherit-product, vendor/partner_gms/products/gms.mk)
-else ifneq ($(wildcard packages/services/OmniJaws/Android.bp),)
-# Optional weather provider for vanilla builds.
-PRODUCT_PACKAGES += OmniJaws
 endif
+
+PRODUCT_PACKAGES += default_permissions_org.omnirom.omnijaws
 endif
 
 PRODUCT_PRODUCT_PROPERTIES += \
@@ -227,6 +226,9 @@ PRODUCT_PACKAGES += \
     fsck.ntfs \
     mkfs.ntfs \
     mount.ntfs
+
+# OmniJaws
+PRODUCT_PACKAGES += OmniJaws
 
 # One Handed Mode
 PRODUCT_PRODUCT_PROPERTIES += \
