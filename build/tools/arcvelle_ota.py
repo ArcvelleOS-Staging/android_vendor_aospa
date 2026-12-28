@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
+import subprocess
 import tempfile
 import zipfile
 
@@ -21,6 +23,34 @@ def required(condition, message):
         raise ValueError(message)
 
 
+def check_snapshots(ota, partitions):
+    if partitions.get("virtual_ab") != "true":
+        return
+    required(partitions.get("virtual_ab_compression") == "true",
+             "This platform requires userspace snapshots. Enable Virtual A/B compression.")
+    with ota.open("payload.bin") as stream:
+        header = stream.read(24)
+        required(len(header) == 24, "Missing A/B payload header")
+        magic, version, size, _ = struct.unpack(">4sQQI", header)
+        required(magic == b"CrAU" and version == 2 and 0 < size <= 64 << 20,
+                 "Invalid A/B payload header")
+        manifest = stream.read(size)
+        required(len(manifest) == size, "Incomplete A/B payload manifest")
+
+    # Inspect the generated payload too. Release tools can override the product settings.
+    root = Path(__file__).resolve().parents[4]
+    proto = root / "system/update_engine/update_metadata.proto"
+    decoded = subprocess.run(
+        ["aprotoc", "--decode=chromeos_update_engine.DeltaArchiveManifest",
+         "-I", str(proto.parent), str(proto)],
+        input=manifest, stdout=subprocess.PIPE, check=True,
+    ).stdout
+    dynamic = re.search(rb"^dynamic_partition_metadata \{\n(.*?)^\}", decoded, re.M | re.S)
+    required(dynamic and all(re.search(rb"^  " + field + rb": true$", dynamic[1], re.M)
+                             for field in (b"snapshot_enabled", b"vabc_enabled")),
+             "OTA payload does not enable userspace snapshots")
+
+
 def write_feed(feed, entry):
     feed.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", dir=feed.parent, delete=False) as temp:
@@ -32,6 +62,12 @@ def write_feed(feed, entry):
 def generate(target_files, package, output, checkout=None):
     with zipfile.ZipFile(target_files) as target:
         props = read_props(target.read("SYSTEM/build.prop"))
+        partitions = read_props(target.read("META/dynamic_partitions_info.txt")) \
+            if "META/dynamic_partitions_info.txt" in target.namelist() else {}
+        if "META/misc_info.txt" in target.namelist():
+            info = read_props(target.read("META/misc_info.txt"))
+            if info.get("virtual_ab") == "true":
+                required(partitions.get("virtual_ab") == "true", "Missing Virtual A/B metadata")
         has_store = any(n.endswith("/Phonesky.apk") for n in target.namelist())
     device = props["ro.aospa.device"]
     branch = props["ro.aospa.version.major"]
@@ -58,6 +94,9 @@ def generate(target_files, package, output, checkout=None):
                  "Different OTA and target build")
         if meta["ota-type"] == "AB":
             required("payload.bin" in ota.namelist(), "Missing payload")
+            required(ota.getinfo("payload.bin").compress_type == zipfile.ZIP_STORED,
+                     "A/B payload must be stored without ZIP compression")
+            check_snapshots(ota, partitions)
     folder = f"{branch}/{device}" + ("/vanilla" if flavor == "vanilla" else "")
     sha = hashlib.sha256()
     with package.open("rb") as stream:
