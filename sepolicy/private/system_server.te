@@ -44,3 +44,6 @@ add_service(system_server, obscura_service);
 get_prop(system_server, bluetooth_a2dp_offload_prop)
 
 add_service(system_server, trickystore_cert_processor_service)
+
+# Local backup only starts on the vanilla and gapps flavors
+get_prop(system_server, custom_version_prop)
