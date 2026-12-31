@@ -42,3 +42,5 @@ add_service(system_server, obscura_service);
 
 # A2DP software sharing
 get_prop(system_server, bluetooth_a2dp_offload_prop)
+
+add_service(system_server, trickystore_cert_processor_service)
